@@ -45,4 +45,17 @@ Possible entry for a single sample:
 ]
 ```
 
-Here `datasetId` is an arbitrary label that uniquely identifies an input dataset. It will be returned by method `Dataset::GetSourceDatasetID`. If several extended datasets with precisely the same physics content have been processed, they should receive different values of `datasetId` but identical `physicsId` (can be any unique string, say hash of the first part of the DAS name of the dataset). Names of files can be listed explicitly, or a mask can be specified. Description of simulated process in field `process` and names of generators used (`generator`) are arbitrary strings. Majority of parameters apart from `datasetId` and `files` are optional and should have meaningful or not so meaningful defaults.
+Here `datasetId` is an arbitrary label that uniquely identifies an input dataset.
+It will be returned by method `Dataset::GetSourceDatasetID`.
+If several extended datasets with precisely the same physics content have been processed, they should receive different values of `datasetId` but identical `physicsId` (can be any unique string, say hash of the first part of the DAS name of the dataset).
+Names of files can be listed explicitly, or a mask can be specified.
+Description of simulated process in field `process` and names of generators used (`generator`) are arbitrary strings.
+Majority of parameters apart from `datasetId` and `files` are optional and should have meaningful or not so meaningful defaults.
+
+
+## Implementation
+
+Not sure if there are suitable JSON or YAML parsers.
+But there is no need for a generic parser since the format is restricted: the top-level data structure is always a list of samples, all possible fields in a sample are known in advance, and the nesting depth is very small.
+Most properties of a sample are either scalars or lists of scalars.
+The only exception to this is mean LHE weights, which should anyway be treated specially because they must be parsed into `std::map<unsigned, double>`.
