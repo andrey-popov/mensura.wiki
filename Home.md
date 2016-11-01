@@ -1,6 +1,7 @@
 # Mēnsūra
 
-(Wiki is under construction.)
+This wiki is only used in development. User documentation is or will be provided at the [GitHub pages](http://andrey-popov.github.io/mensura/).
+
 
 ## Historical notes
 
